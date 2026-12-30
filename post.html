@@ -354,6 +354,9 @@
         }
 
         .related-post {
+            display: block;
+            color: inherit;
+            text-decoration: none;
             border: 1px solid var(--border-light);
             padding: 24px;
             cursor: pointer;
@@ -1014,31 +1017,19 @@ if (breadcrumbTitle) breadcrumbTitle.textContent = post.title;
                         relatedContainer.innerHTML = '<p style="text-align: center; color: var(--text-light);">No related stories found.</p>';
                     } else {
                         relatedContainer.innerHTML = relatedPosts.map(post => `
-                            <div class="related-post" onclick="navigateToPost('${post.id}')">
+                            <a class="related-post" href="/post/${SoleraBlogAPI.createPostSlug(post)}">
                                 <div class="related-post-meta">
                                     <span class="post-type">${post.type}</span>
                                     <span class="post-date">${formatDate(post.date)}</span>
                                 </div>
                                 <h4>${post.title}</h4>
                                 <p>${post.excerpt || (post.content || post.contentHtml || '').substring(0, 100)}...</p>
-                            </div>
+                            </a>
                         `).join('');
                     }
                 }
             } catch (error) {
                 console.error('Error loading related posts:', error);
-            }
-        }
-
-        async function navigateToPost(postId) {
-            try {
-                const post = await SoleraBlogAPI.getPost(postId);
-                if (post) {
-                    const postSlug = SoleraBlogAPI.createPostSlug(post);
-                    window.location.href = `/post/${postSlug}`;
-                }
-            } catch (error) {
-                console.error('Error navigating to post:', error);
             }
         }
 
@@ -1129,7 +1120,6 @@ if (breadcrumbTitle) breadcrumbTitle.textContent = post.title;
         }
 
         // Export functions
-        window.navigateToPost = navigateToPost;
         window.closeMobileMenu = closeMobileMenu;
         window.SoleraBlogAPI = SoleraBlogAPI;
         window.updateSEOMetaTags = updateSEOMetaTags;

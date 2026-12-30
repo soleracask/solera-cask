@@ -177,6 +177,9 @@
         }
 
         .recent-post-item {
+            display: block;
+            color: inherit;
+            text-decoration: none;
             padding: 16px 0;
             border-bottom: 1px solid var(--border-light);
             cursor: pointer;
@@ -213,6 +216,7 @@
         }
 
         .post-card {
+            position: relative;
             background: var(--warm-white);
             border: 1px solid var(--border-light);
             transition: all 0.4s ease;
@@ -223,6 +227,39 @@
             height: 100%;
             min-height: 275px; /* Add this - adjust the value as needed */
             padding: 0;
+        }
+
+        .post-title-link {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        /* Stretch the title link over the whole card */
+        .post-title-link::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+        }
+
+        .post-title-link:focus-visible {
+            outline: none;
+        }
+
+        .post-title-link:focus-visible::after {
+            outline: 2px solid var(--primary);
+            outline-offset: -3px;
+        }
+
+        .post-card .post-link,
+        .post-card .post-tag {
+            position: relative;
+            z-index: 1;
+        }
+
+        .post-tag:focus-visible,
+        .recent-post-item:focus-visible {
+            outline: 2px solid var(--primary);
+            outline-offset: 2px;
         }
 
         .post-card:hover {
@@ -310,6 +347,8 @@
             background: var(--light-beige);
             color: var(--text-secondary);
             padding: 4px 8px;
+            font-family: inherit;
+            line-height: inherit;
             font-size: 11px;
             border: 1px solid var(--border-light);
             cursor: pointer;
@@ -586,6 +625,19 @@
             <div class="blog-main">
                 <div class="posts-grid" id="postsGrid">
                     <!-- Static post cards for SEO — JS may re-render these with live data -->
+                    <article class="post-card" data-slug="sherry-cask-finishing-turn-slow-stock-into-a-premium-release">
+                        <a href="/post/sherry-cask-finishing-turn-slow-stock-into-a-premium-release" class="post-card-link">
+                            <div class="post-card-content">
+                                <div class="post-card-meta">
+                                    <span class="post-card-type">Education</span>
+                                    <span class="post-card-date">September 28, 2026</span>
+                                </div>
+                                <h2 class="post-card-title">Sherry Cask Finishing: Turn Slow Stock Into a Premium Release</h2>
+                                <p class="post-card-excerpt">Volumes are down, but buyers still reward spirits that justify their price. Sherry cask finishing is the fastest route from surplus stock to a premium SKU.</p>
+                                <span class="post-card-read-more">Read Story &rarr;</span>
+                            </div>
+                        </a>
+                    </article>
                     <article class="post-card" data-slug="john-sleeman-sons-solera-cask-two-golds-at-the-canadian-whisky-awards">
                         <a href="/post/john-sleeman-sons-solera-cask-two-golds-at-the-canadian-whisky-awards" class="post-card-link">
                             <div class="post-card-image">
@@ -699,6 +751,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 return await response.json();
             } catch (error) {
                 console.error('Error fetching posts:', error);
+                this.loadFailed = true;
                 // Fallback to localStorage if server is unavailable
                 return this.getLocalPosts();
             }
@@ -808,7 +861,8 @@ document.addEventListener('DOMContentLoaded', function() {
                     window.currentSearchTerm = searchParam;
                     applyFiltersAndSearch();
                 }
-            } else {
+            } else if (!SoleraBlogAPI.loadFailed) {
+                // If the posts could not be loaded, keep the cards already in the page
                 renderPosts();
             }
             
@@ -939,31 +993,20 @@ document.addEventListener('DOMContentLoaded', function() {
                     relatedContainer.innerHTML = '<p style="text-align: center; color: var(--text-light);">No related stories found.</p>';
                 } else {
                     relatedContainer.innerHTML = relatedPosts.map(post => `
-                        <div class="related-post" onclick="navigateToPost('${post.id}')">
+                        <a class="related-post" href="/post/${SoleraBlogAPI.createPostSlug(post)}">
                             <div class="related-post-meta">
                                 <span class="post-type">${post.type}</span>
                                 <span class="post-date">${formatDate(post.date)}</span>
                             </div>
                             <h4>${post.title}</h4>
                             <p>${post.excerpt || post.content.substring(0, 100)}...</p>
-                        </div>
+                        </a>
                     `).join('');
                 }
             }
         } catch (error) {
             console.error('Error loading related posts:', error);
         }
-    }
-
-    // Navigate to post
-    function navigateToPost(postId) {
-        // For now, we'll use the database to get the post
-        SoleraBlogAPI.getPost(postId).then(post => {
-            if (post) {
-                const postSlug = SoleraBlogAPI.createPostSlug(post);
-                window.location.href = `/post/${postSlug}`;
-            }
-        });
     }
 
     // Format post content
@@ -1029,32 +1072,21 @@ document.addEventListener('DOMContentLoaded', function() {
 
     function createPostCard(post) {
         return `
-            <div class="post-card" onclick="openPostPage('${post.id}')">
+            <div class="post-card">
                 <div class="post-header">
                     <span class="post-type">${post.type}</span>
                     <span class="post-date">${formatDate(post.date)}</span>
                 </div>
                 <div class="post-content">
-                    <h3>${post.title}</h3>
+                    <h3><a href="/post/${SoleraBlogAPI.createPostSlug(post)}" class="post-title-link">${post.title}</a></h3>
                     <p>${post.excerpt || post.content.substring(0, 150)}${post.content.length > 150 ? '...' : ''}</p>
-                    ${post.link && post.link !== '#' ? `<a href="${post.link}" target="_blank" class="post-link" onclick="event.stopPropagation()">Read More →</a>` : ''}
+                    ${post.link && post.link !== '#' ? `<a href="${post.link}" target="_blank" class="post-link">Read More →</a>` : ''}
                 </div>
                 <div class="post-tags">
-                    ${post.tags.slice(0, 3).map(tag => `<span class="post-tag" onclick="event.stopPropagation(); searchByTag('${tag}')">#${tag}</span>`).join('')}
+                    ${post.tags.slice(0, 3).map(tag => `<button type="button" class="post-tag" data-tag="${tag.replace(/"/g, '&quot;')}">#${tag}</button>`).join('')}
                 </div>
             </div>
         `;
-    }
-
-    function openPostPage(postId) {
-        SoleraBlogAPI.getPost(postId).then(post => {
-            if (post) {
-                const postSlug = SoleraBlogAPI.createPostSlug(post);
-                window.location.href = `/post/${postSlug}`;
-            } else {
-                showMessage('Story not found', 'error');
-            }
-        });
     }
 
     async function renderRecentPosts() {
@@ -1065,10 +1097,10 @@ document.addEventListener('DOMContentLoaded', function() {
             if (!recentPostsList) return;
             
             recentPostsList.innerHTML = recentPosts.slice(0, 5).map(post => `
-                <div class="recent-post-item" onclick="openPostPage('${post.id}')">
+                <a class="recent-post-item" href="/post/${SoleraBlogAPI.createPostSlug(post)}">
                     <h4>${post.title}</h4>
                     <div class="post-date">${formatDate(post.date)}</div>
-                </div>
+                </a>
             `).join('');
         } catch (error) {
             console.error('Error rendering recent posts:', error);
@@ -1233,8 +1265,6 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     // Global functions for blog navigation
-    window.openPostPage = openPostPage;
-    window.navigateToPost = navigateToPost;
     window.filterPosts = function(type) {
         window.currentFilter = type;
         window.currentPage = 1;
@@ -1279,6 +1309,15 @@ document.addEventListener('DOMContentLoaded', function() {
             applyFiltersAndSearch();
         }
     };
+
+    // Tag buttons on the cards
+    const cardsGrid = document.getElementById('postsGrid');
+    if (cardsGrid) {
+        cardsGrid.addEventListener('click', function(e) {
+            const tagButton = e.target.closest('.post-tag');
+            if (tagButton) window.searchByTag(tagButton.dataset.tag);
+        });
+    }
 
     // Initialize search functionality
     const searchInput = document.getElementById('searchInput');

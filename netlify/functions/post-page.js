@@ -122,7 +122,48 @@ function formatContent(content) {
   }).join('');
 }
 
-function generatePostHTML(post) {
+function escapeHtml(value) {
+  return String(value || '')
+    .replace(/&(?!#?\w+;)/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+// Up to three other posts that share tags or a category with this one
+function getRelatedPosts(post, posts) {
+  const tagsOf = p => (p.tags || []).map(tag => tag.toLowerCase());
+  const tags = tagsOf(post);
+  const slug = createPostSlug(post);
+
+  return posts
+    .filter(p => createPostSlug(p) !== slug && !p.noIndex)
+    .map(p => ({
+      post: p,
+      score: tagsOf(p).filter(tag => tags.includes(tag)).length * 3 + (p.type === post.type ? 2 : 0)
+    }))
+    .filter(item => item.score > 0)
+    .sort((a, b) => b.score - a.score || new Date(b.post.date) - new Date(a.post.date))
+    .slice(0, 3)
+    .map(item => item.post);
+}
+
+const DRINK_PAGES = [
+  { pattern: /\b(whisky|whiskey|whiskies|whiskeys|bourbon|scotch)\b/i, url: '/whisky-sherry-barrels', label: 'Explore our ex-sherry casks for whisky' },
+  { pattern: /\brums?\b/i, url: '/rum-sherry-barrels', label: 'Explore our ex-sherry casks for rum' },
+  { pattern: /\b(tequilas?|mezcal)\b/i, url: '/tequila-sherry-barrels', label: 'Explore our ex-sherry casks for tequila' },
+  { pattern: /\bvodkas?\b/i, url: '/vodka-sherry-barrels', label: 'Explore our ex-sherry casks for vodka' },
+  { pattern: /\b(beers?|brewery|breweries|brewing)\b/i, url: '/beer-sherry-barrels', label: 'Explore our ex-sherry casks for beer' }
+];
+
+// The drink page matching the title and tags. The main cask page if none or several match.
+function getCaskPage(post) {
+  const text = [post.title, ...(post.tags || [])].join(' ');
+  const matches = DRINK_PAGES.filter(page => page.pattern.test(text));
+  return matches.length === 1 ? matches[0] : { url: '/sherry-barrels', label: 'Explore our ex-sherry casks' };
+}
+
+function generatePostHTML(post, relatedPosts = []) {
   // The live domain. This must be soleracask.com: it is used for the canonical
   // URL, og:url and the JSON-LD @id. Pointing it at the netlify.app subdomain
   // tells Google the real page lives on another domain.
@@ -140,6 +181,8 @@ function generatePostHTML(post) {
   const author = post.author || 'admin';
   const publishedTime = new Date(post.date || post.createdAt).toISOString();
   const robotsContent = post.noIndex ? 'noindex, nofollow' : 'index, follow';
+  
+  const caskPage = getCaskPage(post);
   
   // Calculate reading time
   const readingTime = post.content ? Math.ceil(post.content.split(' ').length / 200) : 1;
@@ -390,6 +433,89 @@ function generatePostHTML(post) {
             text-decoration: none;
         }
 
+        .cask-page-link {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .cask-page-link a {
+            display: inline-block;
+            color: var(--primary);
+            font-size: 18px;
+            font-weight: 500;
+            text-underline-offset: 4px;
+        }
+
+        .related-posts {
+            margin-top: 80px;
+            padding-top: 60px;
+            border-top: 1px solid var(--border-light);
+        }
+
+        .related-posts h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            font-weight: 400;
+            color: var(--text-primary);
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .related-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 24px;
+        }
+
+        .related-post {
+            display: block;
+            color: inherit;
+            text-decoration: none;
+            border: 1px solid var(--border-light);
+            padding: 24px;
+            transition: all 0.3s ease;
+        }
+
+        .related-post:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-medium);
+        }
+
+        .related-post:focus-visible,
+        .cask-page-link a:focus-visible {
+            outline: 2px solid var(--primary);
+            outline-offset: 3px;
+        }
+
+        .related-post-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px 12px;
+            margin-bottom: 16px;
+            font-size: 12px;
+        }
+
+        .related-post h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+            font-weight: 400;
+            color: var(--text-primary);
+            margin-bottom: 12px;
+            line-height: 1.3;
+        }
+
+        .related-post p {
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 4;
+            overflow: hidden;
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
         .back-to-blog {
             text-align: center;
             margin-bottom: 40px;
@@ -566,9 +692,30 @@ function generatePostHTML(post) {
             </div>
             ` : ''}
 
+            <p class="cask-page-link">
+                <a href="${caskPage.url}">${caskPage.label} →</a>
+            </p>
+
             <div class="back-to-blog">
                 <a href="/blog">← Back to All Stories</a>
             </div>
+
+            ${relatedPosts.length > 0 ? `
+            <section class="related-posts">
+                <h2>Related Stories</h2>
+                <div class="related-grid">
+                    ${relatedPosts.map(p => `
+                    <a class="related-post" href="/post/${createPostSlug(p)}">
+                        <span class="related-post-meta">
+                            <span class="post-type">${escapeHtml(p.type)}</span>
+                            <span class="post-date">${formatDate(p.date)}</span>
+                        </span>
+                        <h3>${escapeHtml(p.title)}</h3>
+                        <p>${escapeHtml(p.excerpt)}</p>
+                    </a>`).join('')}
+                </div>
+            </section>
+            ` : ''}
         </div>
     </div>
 
@@ -723,7 +870,7 @@ exports.handler = async (event, context) => {
     console.log('✅ Found post:', post.title);
     
     // Generate the complete HTML with proper meta tags
-    const html = generatePostHTML(post);
+    const html = generatePostHTML(post, getRelatedPosts(post, posts));
     
     return {
       statusCode: 200,

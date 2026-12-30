@@ -354,6 +354,9 @@
         }
 
         .related-post {
+            display: block;
+            color: inherit;
+            text-decoration: none;
             border: 1px solid var(--border-light);
             padding: 24px;
             cursor: pointer;
@@ -517,8 +520,8 @@
             
             <!-- Desktop Menu -->
             <ul class="nav-menu">
-                <li><a href="blog.html">All Stories</a></li>
-                <li><a href="index.html#contact" class="nav-cta">Get Quote</a></li>
+                <li><a href="/blog">All Stories</a></li>
+                <li><a href="/#contact" class="nav-cta">Get Quote</a></li>
             </ul>
     
             <!-- Mobile Hamburger Menu -->
@@ -532,8 +535,8 @@
         <!-- Mobile Menu Overlay -->
         <div class="mobile-menu-overlay" id="mobileMenuOverlay">
             <div class="mobile-menu-content">
-                <a href="blog.html" class="mobile-menu-item">All Stories</a>
-                <a href="index.html#contact" class="mobile-menu-item mobile-cta">Get Quote</a>
+                <a href="/blog" class="mobile-menu-item">All Stories</a>
+                <a href="/#contact" class="mobile-menu-item mobile-cta">Get Quote</a>
             </div>
         </div>
     </header>
@@ -1014,31 +1017,19 @@ if (breadcrumbTitle) breadcrumbTitle.textContent = post.title;
                         relatedContainer.innerHTML = '<p style="text-align: center; color: var(--text-light);">No related stories found.</p>';
                     } else {
                         relatedContainer.innerHTML = relatedPosts.map(post => `
-                            <div class="related-post" onclick="navigateToPost('${post.id}')">
+                            <a class="related-post" href="/post/${SoleraBlogAPI.createPostSlug(post)}">
                                 <div class="related-post-meta">
                                     <span class="post-type">${post.type}</span>
                                     <span class="post-date">${formatDate(post.date)}</span>
                                 </div>
                                 <h4>${post.title}</h4>
                                 <p>${post.excerpt || (post.content || post.contentHtml || '').substring(0, 100)}...</p>
-                            </div>
+                            </a>
                         `).join('');
                     }
                 }
             } catch (error) {
                 console.error('Error loading related posts:', error);
-            }
-        }
-
-        async function navigateToPost(postId) {
-            try {
-                const post = await SoleraBlogAPI.getPost(postId);
-                if (post) {
-                    const postSlug = SoleraBlogAPI.createPostSlug(post);
-                    window.location.href = `/post/${postSlug}`;
-                }
-            } catch (error) {
-                console.error('Error navigating to post:', error);
             }
         }
 
@@ -1129,7 +1120,6 @@ if (breadcrumbTitle) breadcrumbTitle.textContent = post.title;
         }
 
         // Export functions
-        window.navigateToPost = navigateToPost;
         window.closeMobileMenu = closeMobileMenu;
         window.SoleraBlogAPI = SoleraBlogAPI;
         window.updateSEOMetaTags = updateSEOMetaTags;

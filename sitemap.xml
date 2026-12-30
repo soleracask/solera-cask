@@ -5,7 +5,7 @@
   <!-- English pages -->
   <url>
     <loc>https://soleracask.com/</loc>
-    <lastmod>2026-10-01</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://soleracask.com/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://soleracask.com/es/"/>
     <changefreq>monthly</changefreq>
@@ -14,7 +14,7 @@
 
   <url>
     <loc>https://soleracask.com/sherry-barrels</loc>
-    <lastmod>2026-10-01</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://soleracask.com/sherry-barrels"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://soleracask.com/es/barricas-jerez-sherry"/>
     <changefreq>monthly</changefreq>
@@ -78,7 +78,7 @@
   <!-- Blog index -->
   <url>
     <loc>https://soleracask.com/blog</loc>
-    <lastmod>2026-10-01</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -86,41 +86,41 @@
   <!-- Blog posts -->
   <url>
     <loc>https://soleracask.com/post/sherry-cask-finishing-turn-slow-stock-into-a-premium-release</loc>
-    <lastmod>2026-10-01</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://soleracask.com/post/john-sleeman-sons-solera-cask-two-golds-at-the-canadian-whisky-awards</loc>
-    <lastmod>2026-10-01</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
     <loc>https://soleracask.com/post/the-macallan-bets-on-jerez-and-sherry-oak-casks</loc>
-    <lastmod>2026-10-01</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
 
   <url>
     <loc>https://soleracask.com/post/why-sherry-barrels-are-exceptional-for-aging-tequila</loc>
-    <lastmod>2026-10-01</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
 
   <url>
     <loc>https://soleracask.com/post/welcome-to-solera-cask-stories</loc>
-    <lastmod>2026-10-01</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
 
   <url>
     <loc>https://soleracask.com/post/understanding-sherry-types-for-aging</loc>
-    <lastmod>2026-10-01</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -128,7 +128,7 @@
   <!-- Spanish pages -->
   <url>
     <loc>https://soleracask.com/es/</loc>
-    <lastmod>2026-10-01</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://soleracask.com/es/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://soleracask.com/"/>
     <changefreq>monthly</changefreq>
@@ -137,7 +137,7 @@
 
   <url>
     <loc>https://soleracask.com/es/barricas-jerez-sherry</loc>
-    <lastmod>2026-10-01</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://soleracask.com/es/barricas-jerez-sherry"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://soleracask.com/sherry-barrels"/>
     <changefreq>monthly</changefreq>

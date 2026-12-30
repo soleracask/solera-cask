@@ -369,7 +369,7 @@ handleHeaderOffset();
                 <div style="text-align: center; padding: 60px 20px; color: var(--text-secondary);">
                     <h3 style="font-family: 'Playfair Display', serif; font-size: 24px; margin-bottom: 16px; color: var(--text-primary);">No Results Found</h3>
                     <p style="font-size: 16px; margin-bottom: 24px;">We couldn't find any FAQs matching your search. Try different keywords or browse our categories above.</p>
-                    <a href="index.html#contact" class="btn-outline">Contact Our Experts</a>
+                    <a href="/#contact" class="btn-outline">Contact Our Experts</a>
                 </div>
             `;
             const faqContentSection = document.querySelector('.faq-content-section .container');
@@ -646,8 +646,8 @@ document.addEventListener('DOMContentLoaded', function() {
         // =========
         'single malt whisky': {
             category: 'Whisky',
-            page: '/whisky-sherry-barrels.html',
-            pageEs: '/es/barricas-jerez-whisky.html',
+            page: '/whisky-sherry-barrels',
+            pageEs: '/es/barricas-jerez-whisky',
             recommendations: [
                 {
                     type: 'Oloroso',
@@ -686,8 +686,8 @@ document.addEventListener('DOMContentLoaded', function() {
      
         'blended whisky': {
             category: 'Whisky',
-            page: '/whisky-sherry-barrels.html',
-            pageEs: '/es/barricas-jerez-whisky.html',
+            page: '/whisky-sherry-barrels',
+            pageEs: '/es/barricas-jerez-whisky',
             recommendations: [
                 {
                     type: 'Amontillado',
@@ -710,8 +710,8 @@ document.addEventListener('DOMContentLoaded', function() {
      
         'bourbon': {
             category: 'Whisky',
-            page: '/whisky-sherry-barrels.html',
-            pageEs: '/es/barricas-jerez-whisky.html',
+            page: '/whisky-sherry-barrels',
+            pageEs: '/es/barricas-jerez-whisky',
             recommendations: [
                 {
                     type: 'Oloroso',
@@ -734,8 +734,8 @@ document.addEventListener('DOMContentLoaded', function() {
      
         'rye whisky': {
             category: 'Whisky',
-            page: '/whisky-sherry-barrels.html',
-            pageEs: '/es/barricas-jerez-whisky.html',
+            page: '/whisky-sherry-barrels',
+            pageEs: '/es/barricas-jerez-whisky',
             recommendations: [
                 {
                     type: 'Amontillado',
@@ -761,8 +761,8 @@ document.addEventListener('DOMContentLoaded', function() {
         // =========
         'aged rum': {
             category: 'Rum',
-            page: '/rum-sherry-barrels.html',
-            pageEs: '/es/barricas-jerez-ron.html',
+            page: '/rum-sherry-barrels',
+            pageEs: '/es/barricas-jerez-ron',
             recommendations: [
                 {
                     type: 'Oloroso',
@@ -793,8 +793,8 @@ document.addEventListener('DOMContentLoaded', function() {
      
         'white rum': {
             category: 'Rum',
-            page: '/rum-sherry-barrels.html',
-            pageEs: '/es/barricas-jerez-ron.html',
+            page: '/rum-sherry-barrels',
+            pageEs: '/es/barricas-jerez-ron',
             recommendations: [
                 {
                     type: 'Fino',
@@ -817,8 +817,8 @@ document.addEventListener('DOMContentLoaded', function() {
      
         'spiced rum': {
             category: 'Rum',
-            page: '/rum-sherry-barrels.html',
-            pageEs: '/es/barricas-jerez-ron.html',
+            page: '/rum-sherry-barrels',
+            pageEs: '/es/barricas-jerez-ron',
             recommendations: [
                 {
                     type: 'Oloroso',
@@ -844,8 +844,8 @@ document.addEventListener('DOMContentLoaded', function() {
         // =========
         'añejo tequila': {
             category: 'Tequila',
-            page: '/tequila-sherry-barrels.html',
-            pageEs: '/es/barricas-jerez-tequila.html',
+            page: '/tequila-sherry-barrels',
+            pageEs: '/es/barricas-jerez-tequila',
             recommendations: [
                 {
                     type: 'Oloroso',
@@ -876,8 +876,8 @@ document.addEventListener('DOMContentLoaded', function() {
      
         'extra añejo tequila': {
             category: 'Tequila',
-            page: '/tequila-sherry-barrels.html',
-            pageEs: '/es/barricas-jerez-tequila.html',
+            page: '/tequila-sherry-barrels',
+            pageEs: '/es/barricas-jerez-tequila',
             recommendations: [
                 {
                     type: 'Oloroso',
@@ -900,8 +900,8 @@ document.addEventListener('DOMContentLoaded', function() {
      
         'reposado tequila': {
             category: 'Tequila',
-            page: '/tequila-sherry-barrels.html',
-            pageEs: '/es/barricas-jerez-tequila.html',
+            page: '/tequila-sherry-barrels',
+            pageEs: '/es/barricas-jerez-tequila',
             recommendations: [
                 {
                     type: 'Amontillado',
@@ -927,8 +927,8 @@ document.addEventListener('DOMContentLoaded', function() {
         // =========
         'vodka': {
             category: 'Vodka',
-            page: '/vodka-sherry-barrels.html',
-            pageEs: '/es/barricas-jerez-vodka.html',
+            page: '/vodka-sherry-barrels',
+            pageEs: '/es/barricas-jerez-vodka',
             recommendations: [
                 {
                     type: 'Fino',
@@ -951,8 +951,8 @@ document.addEventListener('DOMContentLoaded', function() {
      
         'premium vodka': {
             category: 'Vodka',
-            page: '/vodka-sherry-barrels.html',
-            pageEs: '/es/barricas-jerez-vodka.html',
+            page: '/vodka-sherry-barrels',
+            pageEs: '/es/barricas-jerez-vodka',
             recommendations: [
                 {
                     type: 'Fino',
@@ -978,8 +978,8 @@ document.addEventListener('DOMContentLoaded', function() {
         // =========
         'aged gin': {
             category: 'Gin',
-            page: '/gin-sherry-barrels.html',
-            pageEs: null,
+            page: '/sherry-barrels',
+            pageEs: '/es/barricas-jerez-sherry',
             recommendations: [
                 {
                     type: 'Fino',
@@ -1002,8 +1002,8 @@ document.addEventListener('DOMContentLoaded', function() {
      
         'navy strength gin': {
             category: 'Gin',
-            page: '/gin-sherry-barrels.html',
-            pageEs: null,
+            page: '/sherry-barrels',
+            pageEs: '/es/barricas-jerez-sherry',
             recommendations: [
                 {
                     type: 'Oloroso',
@@ -1029,8 +1029,8 @@ document.addEventListener('DOMContentLoaded', function() {
         // =========
         'beer': {
             category: 'Beer',
-            page: '/beer-sherry-barrels.html',
-            pageEs: '/es/barricas-jerez-cerveza.html',
+            page: '/beer-sherry-barrels',
+            pageEs: '/es/barricas-jerez-cerveza',
             recommendations: [
                 {
                     type: 'Oloroso',
@@ -1061,8 +1061,8 @@ document.addEventListener('DOMContentLoaded', function() {
      
         'imperial stout': {
             category: 'Beer',
-            page: '/beer-sherry-barrels.html',
-            pageEs: '/es/barricas-jerez-cerveza.html',
+            page: '/beer-sherry-barrels',
+            pageEs: '/es/barricas-jerez-cerveza',
             recommendations: [
                 {
                     type: 'Oloroso',
@@ -1093,8 +1093,8 @@ document.addEventListener('DOMContentLoaded', function() {
      
         'barleywine': {
             category: 'Beer',
-            page: '/beer-sherry-barrels.html',
-            pageEs: '/es/barricas-jerez-cerveza.html',
+            page: '/beer-sherry-barrels',
+            pageEs: '/es/barricas-jerez-cerveza',
             recommendations: [
                 {
                     type: 'Oloroso',
@@ -1117,8 +1117,8 @@ document.addEventListener('DOMContentLoaded', function() {
      
         'saison': {
             category: 'Beer',
-            page: '/beer-sherry-barrels.html',
-            pageEs: '/es/barricas-jerez-cerveza.html',
+            page: '/beer-sherry-barrels',
+            pageEs: '/es/barricas-jerez-cerveza',
             recommendations: [
                 {
                     type: 'Fino',
@@ -1141,8 +1141,8 @@ document.addEventListener('DOMContentLoaded', function() {
      
         'farmhouse ale': {
             category: 'Beer',
-            page: '/beer-sherry-barrels.html',
-            pageEs: '/es/barricas-jerez-cerveza.html',
+            page: '/beer-sherry-barrels',
+            pageEs: '/es/barricas-jerez-cerveza',
             recommendations: [
                 {
                     type: 'Fino',
@@ -1165,8 +1165,8 @@ document.addEventListener('DOMContentLoaded', function() {
      
         'belgian strong ale': {
             category: 'Beer',
-            page: '/beer-sherry-barrels.html',
-            pageEs: '/es/barricas-jerez-cerveza.html',
+            page: '/beer-sherry-barrels',
+            pageEs: '/es/barricas-jerez-cerveza',
             recommendations: [
                 {
                     type: 'Amontillado',
@@ -1189,8 +1189,8 @@ document.addEventListener('DOMContentLoaded', function() {
      
         'brown ale': {
             category: 'Beer',
-            page: '/beer-sherry-barrels.html',
-            pageEs: '/es/barricas-jerez-cerveza.html',
+            page: '/beer-sherry-barrels',
+            pageEs: '/es/barricas-jerez-cerveza',
             recommendations: [
                 {
                     type: 'Amontillado',
@@ -1213,8 +1213,8 @@ document.addEventListener('DOMContentLoaded', function() {
      
         'berliner weisse': {
             category: 'Beer',
-            page: '/beer-sherry-barrels.html',
-            pageEs: '/es/barricas-jerez-cerveza.html',
+            page: '/beer-sherry-barrels',
+            pageEs: '/es/barricas-jerez-cerveza',
             recommendations: [
                 {
                     type: 'Fino',
@@ -1237,8 +1237,8 @@ document.addEventListener('DOMContentLoaded', function() {
      
         'wild ale': {
             category: 'Beer',
-            page: '/beer-sherry-barrels.html',
-            pageEs: '/es/barricas-jerez-cerveza.html',
+            page: '/beer-sherry-barrels',
+            pageEs: '/es/barricas-jerez-cerveza',
             recommendations: [
                 {
                     type: 'Palo Cortado',
@@ -1261,8 +1261,8 @@ document.addEventListener('DOMContentLoaded', function() {
      
         'sour beer': {
             category: 'Beer',
-            page: '/beer-sherry-barrels.html',
-            pageEs: '/es/barricas-jerez-cerveza.html',
+            page: '/beer-sherry-barrels',
+            pageEs: '/es/barricas-jerez-cerveza',
             recommendations: [
                 {
                     type: 'Palo Cortado',
@@ -1589,7 +1589,7 @@ function clearAllSelections() {
 function scrollToQuoteForm() {
     // Check if we're on the main page with the contact form
     const currentPage = window.location.pathname;
-    const isMainPage = currentPage === '/' || currentPage === '/index.html' || currentPage.endsWith('index.html');
+    const isMainPage = currentPage === '/' || currentPage === '/es/' || currentPage === '/index.html' || currentPage.endsWith('index.html');
     
     // Store selected types in sessionStorage for cross-page transfer
     if (selectedBarrelTypes.size > 0) {
@@ -1727,6 +1727,9 @@ function preselectSherryTypes() {
         }
     }
     
+    // An explicit choice replaces what was selected before
+    const isExplicitChoice = typesToSelect.length > 0;
+    
     // 4. Auto-detect based on current page
     if (typesToSelect.length === 0) {
         const currentPage = window.location.pathname;
@@ -1767,6 +1770,12 @@ function preselectSherryTypes() {
     
     // Wait longer to ensure buttons are fully set up
     setTimeout(() => {
+        if (isExplicitChoice) {
+            document.querySelectorAll('.preference-button').forEach(btn => {
+                btn.classList.remove('active', 'disabled');
+            });
+        }
+        
         // Find and select buttons for each type
         typesToSelect.forEach(type => {
             const normalizedType = type.toLowerCase().replace(' ', '-').replace('ñ', 'n');
@@ -1782,7 +1791,6 @@ function preselectSherryTypes() {
             if (button) {
                 // Force the button into selected state
                 button.classList.add('active');
-                button.setAttribute('aria-pressed', 'true');
                 
                 // Add visual feedback animation
                 button.classList.add('pre-selected');
@@ -1799,6 +1807,8 @@ function preselectSherryTypes() {
                 console.log('No preference button found for type:', type);
             }
         });
+        
+        syncSherryPreference();
     }, 800); // Longer delay to ensure DOM is ready
     
     // Clear sessionStorage after use
@@ -1827,7 +1837,7 @@ function showPreselectionMessage(selectedTypes) {
     const possibleLocations = [
         // Look for the specific label in your form
         Array.from(document.querySelectorAll('label')).find(label => 
-            label.textContent.includes('Preference of Sherry Seasoning')
+            label.textContent.includes('Preferred Sherry Type')
         ),
         // Look for the preference buttons container
         document.querySelector('.preference-buttons'),
@@ -2753,54 +2763,46 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 });
 
+// The highlighted buttons are the only record of the sherry choice. Copy them
+// into the hidden field so the form always sends what the visitor sees.
+function syncSherryPreference() {
+    const selected = [];
+    document.querySelectorAll('.preference-button').forEach(button => {
+        const isActive = button.classList.contains('active');
+        button.setAttribute('aria-pressed', String(isActive));
+        if (isActive) selected.push(button.dataset.preference);
+    });
+    
+    const hiddenSherryField = document.getElementById('hiddenSherryPreference');
+    if (hiddenSherryField) hiddenSherryField.value = selected.join(', ');
+}
+
 // Setup all button group selections
 function setupFormButtonSelections() {
-    // Sherry preference buttons
+    // Sherry preference buttons (multiple selection)
     const preferenceButtons = document.querySelectorAll('.preference-button');
-    const hiddenSherryField = document.getElementById('hiddenSherryPreference');
-    let selectedPreferences = new Set();
     
     preferenceButtons.forEach(button => {
         button.addEventListener('click', function(e) {
             e.preventDefault();
-            const preference = this.dataset.preference;
+            const allTypes = document.querySelector('.preference-button[data-preference="all-types"]');
             
-            if (preference === 'all-types') {
-                // Toggle all-types selection
-                if (this.classList.contains('active')) {
-                    this.classList.remove('active');
-                    selectedPreferences.clear();
-                    preferenceButtons.forEach(btn => btn.classList.remove('disabled'));
-                } else {
-                    selectedPreferences.clear();
-                    selectedPreferences.add('all-types');
-                    preferenceButtons.forEach(btn => {
-                        btn.classList.remove('active');
-                        if (btn !== this) btn.classList.add('disabled');
-                    });
-                    this.classList.add('active');
-                }
+            if (this === allTypes) {
+                // "All types" replaces any individual choice
+                const selectAll = !this.classList.contains('active');
+                preferenceButtons.forEach(btn => {
+                    btn.classList.remove('active');
+                    btn.classList.toggle('disabled', selectAll && btn !== allTypes);
+                });
+                this.classList.toggle('active', selectAll);
             } else {
-                // Individual preference clicked
-                if (selectedPreferences.has('all-types')) {
-                    selectedPreferences.clear();
+                if (allTypes && allTypes.classList.contains('active')) {
                     preferenceButtons.forEach(btn => btn.classList.remove('active', 'disabled'));
                 }
-                
-                if (selectedPreferences.has(preference)) {
-                    selectedPreferences.delete(preference);
-                    this.classList.remove('active');
-                } else {
-                    selectedPreferences.add(preference);
-                    this.classList.add('active');
-                }
+                this.classList.toggle('active');
             }
             
-            // Update hidden field
-            if (hiddenSherryField) {
-                hiddenSherryField.value = Array.from(selectedPreferences).join(', ');
-            }
-            console.log('Selected preferences:', Array.from(selectedPreferences));
+            syncSherryPreference();
         });
     });
     
@@ -3004,7 +3006,7 @@ function formCopy() {
         selectQuantity: 'Seleccione una cantidad estimada',
         fillRequired:   'Complete todos los campos obligatorios',
         successTitle:   '\u00A1Solicitud de cotizaci\u00F3n recibida!',
-        successBody:    'Gracias por su consulta. Nuestro equipo se pondr\u00E1 en contacto con usted en un plazo de 24 horas con una cotizaci\u00F3n detallada.',
+        successBody:    'Gracias por su consulta. Nuestro equipo se pondr\u00E1 en contacto con usted con una cotizaci\u00F3n detallada, normalmente en el plazo de un d\u00EDa laborable.',
         errorTitle:     'Error al enviar',
         errorBody:      'Hubo un problema al enviar su solicitud. Int\u00E9ntelo de nuevo o escr\u00EDbanos directamente a info@soleracask.com',
         bookLead:       '\u00BFNo quiere esperar? Hablemos antes.',
@@ -3015,7 +3017,7 @@ function formCopy() {
         selectQuantity: 'Please select an estimated quantity',
         fillRequired:   'Please fill in all required fields',
         successTitle:   'Quote Request Received!',
-        successBody:    'Thank you for your inquiry. Our team will contact you within 24 hours with a detailed quote.',
+        successBody:    'Thank you for your enquiry. Our team will contact you with a detailed quote, usually within one working day.',
         errorTitle:     'Submission Error',
         errorBody:      'There was a problem submitting your request. Please try again or contact us directly at info@soleracask.com',
         bookLead:       "Don't want to wait? Let's talk sooner.",
@@ -3087,11 +3089,6 @@ function showFormNotification(title, type = 'info', message = '') {
     }
 }
 
-// Add this at the bottom of js/script.js:
-document.addEventListener('DOMContentLoaded', function() {
-    // Replace with your actual DeepL API key
-    window.universalTranslator.setupForSpanish('a1573e28-05da-41ea-9be4-e6bb29daa694:fx');
-});
 // Hero video: fade in once ready, fall back gracefully to the still image
 (function () {
     const heroVideo = document.querySelector('.hero-bg-video');

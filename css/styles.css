@@ -4711,9 +4711,28 @@ h1:contains("Browse by Category") {
 /* QUANTITY BUTTONS */
 .quantity-button-group {
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-columns: 1fr 1fr;
     gap: 12px;
     margin-top: 16px;
+}
+
+.quantity-button-group .quantity-button {
+    flex-direction: column;
+}
+
+.quantity-note {
+    margin-top: 4px;
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 1.35;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.quantity-minimum {
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--text-secondary);
 }
 
 .quantity-button {

@@ -591,12 +591,12 @@ function generatePostHTML(post) {
                 <div class="footer-section">
                     <h3>Casks</h3>
                     <ul>
-                        <li><a href="/whisky-sherry-barrels.html">Sherry Barrels for Whisky</a></li>
-                        <li><a href="/rum-sherry-barrels.html">Sherry Barrels for Rum</a></li>
-                        <li><a href="/tequila-sherry-barrels.html">Sherry Barrels for Tequila</a></li>
-                        <li><a href="/vodka-sherry-barrels.html">Sherry Barrels for Vodka</a></li>
-                        <li><a href="/beer-sherry-barrels.html">Sherry Barrels for Beer</a></li>
-                        <li><a href="/sherry-barrels.html">Jerez Sherry Barrels</a></li>
+                        <li><a href="/whisky-sherry-barrels">Sherry Barrels for Whisky</a></li>
+                        <li><a href="/rum-sherry-barrels">Sherry Barrels for Rum</a></li>
+                        <li><a href="/tequila-sherry-barrels">Sherry Barrels for Tequila</a></li>
+                        <li><a href="/vodka-sherry-barrels">Sherry Barrels for Vodka</a></li>
+                        <li><a href="/beer-sherry-barrels">Sherry Barrels for Beer</a></li>
+                        <li><a href="/sherry-barrels">Jerez Sherry Barrels</a></li>
                     </ul>
                 </div>
     
@@ -604,8 +604,8 @@ function generatePostHTML(post) {
                     <h3>Quick Links</h3>
                     <ul>
                         <li><a href="/#heritage">About Solera Cask</a></li>
-                        <li><a href="/blog.html">Stories</a></li>
-                        <li><a href="/sherry-barrels-faq.html">FAQ</a></li>
+                        <li><a href="/blog">Stories</a></li>
+                        <li><a href="/sherry-barrels-faq">FAQ</a></li>
                         <li><a href="#">Contact</a></li>
                     </ul>
                 </div>

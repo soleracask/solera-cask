@@ -58,6 +58,12 @@ class SoleraHomepageIntegration {
             }
         };
     
+        // CMS posts are in English, so the Spanish homepage keeps its own copy.
+        if (document.documentElement.lang === 'es') {
+            revealImage(storyImage);
+            return;
+        }
+    
         const featuredPost = await this.getFeaturedPost();
     
         if (!featuredPost) {

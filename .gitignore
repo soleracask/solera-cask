@@ -65,3 +65,7 @@ uploads/
 
 # NOTE: package.json and package-lock.json are NOT excluded
 # They are needed for Netlify functions to install dependencies
+
+# Local working notes
+CLAUDE.md
+docs/
